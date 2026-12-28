@@ -35,7 +35,7 @@ The recording pairs a GEOMCP audit with WebDecoy’s own-site traffic dashboard.
 
 ## Get started
 
-Requires **Node.js 22+**. Run the versioned GitHub release directly:
+Requires **Node.js 22.22.2+ on 22.x, 24.15.0+ on 24.x, or 26+**. Run the versioned GitHub release directly:
 
 ```bash
 npx --yes --package=https://github.com/WebDecoy/geomcp/releases/download/v0.1.1/webdecoy-geomcp-0.1.1.tgz geomcp

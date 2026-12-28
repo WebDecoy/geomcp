@@ -56,3 +56,15 @@ test('unknown results that stay unknown do not become coverage changes', () => {
   assert.deepEqual(diff.coverageChanges, []);
   assert.equal(diff.unchangedUnknown, 1);
 });
+test('text extraction preserves structured data and ignores scripts and navigation', () => {
+  const report = auditHTML(`
+    <title>Guide</title>
+    <nav><a href="/other">Other</a></nav>
+    <main>Two words<script>document.title = 'Changed'</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article"}</script>
+    <span hidden>Hidden words</span></main>`, url);
+  assert.equal(report.facts.title, 'Guide');
+  assert.equal(report.facts.approximateWords, 2);
+  assert.deepEqual(report.facts.structuredDataTypes, ['Article']);
+  assert.equal(report.facts.internalLinks, 0);
+});
